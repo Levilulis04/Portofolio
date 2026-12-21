@@ -108,6 +108,26 @@ export const DEFAULT_PORTFOLIO_ITEMS = [
     createdAt: '2026-12-01T09:00:00.000Z',
   },
   {
+    id: 'item-figma-letsfood',
+    title: "Let's Food UI Kit — Food Delivery Landing Page",
+    category: 'UI/UX & Product',
+    sourceType: 'link',
+    externalUrl:
+      'https://www.figma.com/design/AFEakFxcbnGyO96tCES9Pk/Let-s-Food-UI-Kit---Landing-Page--Community-?node-id=0-1&m=dev&t=QUm28UfV0NbLrPD7-1',
+    linkLabel: 'Figma Design',
+    summary:
+      "Desain antarmuka landing page dan UI Kit untuk platform pemesanan makanan 'Let's Food' yang berfokus pada hierarki visual, alur pemesanan intuitif, dan kesiapan handoff developer.",
+    problem:
+      'Pengguna sering kesulitan menavigasi menu dan promo pada halaman awal layanan pesan-antar makanan yang terlalu padat.',
+    solution:
+      'Merancang UI Kit modular di Figma dengan sistem komponen terstruktur, CTA yang jelas, serta mode Dev Handoff untuk mempermudah implementasi front-end.',
+    impact:
+      'Menghasilkan prototipe landing page yang bersih, konsisten, dan siap diimplementasikan ke kode.',
+    tags: ['Figma', 'UI Kit', 'Landing Page', 'Design System', 'Dev Mode'],
+    featured: true,
+    createdAt: '2026-11-28T09:00:00.000Z',
+  },
+  {
     id: 'item-is-2',
     title: 'Enterprise Inventory & Procurement System (SRS + BPMN)',
     category: 'System Analysis',

@@ -4,7 +4,7 @@ const STORE_NAME = 'files';
 
 const KEYS = {
   PROFILE: 'levi_portfolio_profile_v1',
-  ITEMS: 'levi_portfolio_items_v1',
+  ITEMS: 'levi_portfolio_items_v2',
   EXPERIENCES: 'levi_portfolio_experiences_v1',
   PIN: 'levi_portfolio_owner_pin_v1',
 };
