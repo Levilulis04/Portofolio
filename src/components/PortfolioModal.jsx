@@ -8,10 +8,15 @@ import {
   Link2,
   X,
 } from 'lucide-react';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { detectLinkPlatform } from '../data/defaultPortfolio';
 
-export default function PortfolioModal({ item, fileRecord, onClose }) {
+export default function PortfolioModal({ item, fileRecord, filesMap = {}, onClose }) {
+  const [activeEmbedIdx, setActiveEmbedIdx] = useState(0);
+
+  useEffect(() => {
+    setActiveEmbedIdx(0);
+  }, [item?.id]);
   useEffect(() => {
     if (!item) return;
     const handleKey = (e) => {
@@ -125,8 +130,74 @@ export default function PortfolioModal({ item, fileRecord, onClose }) {
             </div>
           )}
 
-          {/* Figma Interactive Embed */}
-          {!isImage &&
+          {/* Uploaded Thumbnail Gallery (if any) */}
+          {item.thumbnailFileIds?.length > 0 && (
+            <div className="space-y-2">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                Showcase Thumbnails
+              </p>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {item.thumbnailFileIds.map((fid, idx) => {
+                  const rec = filesMap[fid];
+                  if (!rec?.dataUrl) return null;
+                  return (
+                    <div
+                      key={fid}
+                      className="overflow-hidden rounded-xl border border-slate-200 bg-slate-100"
+                    >
+                      <img
+                        src={rec.dataUrl}
+                        alt={`${item.title} thumbnail ${idx + 1}`}
+                        className="h-56 w-full object-cover"
+                      />
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* Multi-Screen Figma Prototype Embeds */}
+          {item.prototypeEmbeds?.length > 0 ? (
+            <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-900">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 px-4 py-2.5">
+                <div className="flex flex-wrap gap-1.5">
+                  {item.prototypeEmbeds.map((emb, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setActiveEmbedIdx(idx)}
+                      className={`rounded-lg px-2.5 py-1 font-mono text-[11px] font-medium transition-colors cursor-pointer ${
+                        activeEmbedIdx === idx
+                          ? 'bg-blue-600 text-white'
+                          : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                      }`}
+                    >
+                      {emb.label || `Screen ${idx + 1}`}
+                    </button>
+                  ))}
+                </div>
+                {item.externalUrl && (
+                  <a
+                    href={item.externalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-blue-400 hover:text-blue-300"
+                  >
+                    <span>Buka Full di Figma</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                )}
+              </div>
+              <iframe
+                title={item.prototypeEmbeds[activeEmbedIdx]?.label || item.title}
+                className="h-[440px] w-full bg-slate-950"
+                src={item.prototypeEmbeds[activeEmbedIdx]?.url}
+                allowFullScreen
+              />
+            </div>
+          ) : (
+            !isImage &&
             !isPdf &&
             item.externalUrl?.toLowerCase().includes('figma.com') && (
               <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-900">
@@ -153,7 +224,8 @@ export default function PortfolioModal({ item, fileRecord, onClose }) {
                   allowFullScreen
                 />
               </div>
-            )}
+            )
+          )}
 
           {/* External Link Action Banner */}
           {item.externalUrl && (

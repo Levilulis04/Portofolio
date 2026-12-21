@@ -367,6 +367,10 @@ export default function PublicView({
                 const isPdf =
                   item.sourceType === 'pdf' ||
                   fileRecord?.mimeType === 'application/pdf';
+                const thumbRecords = (item.thumbnailFileIds || [])
+                  .map((id) => filesMap[id])
+                  .filter((rec) => rec?.dataUrl);
+                const embeds = item.prototypeEmbeds || [];
 
                 return (
                   <article
@@ -375,8 +379,52 @@ export default function PublicView({
                     className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition-all hover:-translate-y-1 hover:border-blue-300 hover:shadow-xl hover:shadow-slate-200/60"
                   >
                     {/* Card Preview Header */}
-                    <div className="relative h-44 w-full overflow-hidden border-b border-slate-100 bg-slate-100">
-                      {isImage && fileRecord?.dataUrl ? (
+                    <div className="relative h-52 w-full overflow-hidden border-b border-slate-100 bg-slate-100">
+                      {thumbRecords.length > 0 ? (
+                        <div
+                          className={`grid h-full w-full gap-0.5 bg-slate-200 ${
+                            thumbRecords.length === 1
+                              ? 'grid-cols-1'
+                              : 'grid-cols-2 grid-rows-2'
+                          }`}
+                        >
+                          {thumbRecords.slice(0, 4).map((rec, idx) => (
+                            <img
+                              key={rec.id || idx}
+                              src={rec.dataUrl}
+                              alt={`${item.title} preview ${idx + 1}`}
+                              className="h-full w-full object-cover"
+                            />
+                          ))}
+                        </div>
+                      ) : embeds.length > 0 ? (
+                        <div className="relative h-full w-full bg-slate-900">
+                          <div
+                            className={`grid h-full w-full gap-0.5 bg-slate-800 ${
+                              embeds.length === 1
+                                ? 'grid-cols-1'
+                                : 'grid-cols-2 grid-rows-2'
+                            }`}
+                          >
+                            {embeds.slice(0, 4).map((emb, idx) => (
+                              <div key={idx} className="relative h-full w-full overflow-hidden bg-slate-950">
+                                <iframe
+                                  title={emb.label || `Prototype ${idx + 1}`}
+                                  src={emb.url}
+                                  loading="lazy"
+                                  className="pointer-events-none h-full w-full border-0"
+                                />
+                              </div>
+                            ))}
+                          </div>
+                          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent px-3 py-2 text-[10px] font-mono text-white">
+                            <span>{embeds.length} Prototype Screens</span>
+                            <span className="rounded bg-blue-600/90 px-1.5 py-0.5 font-sans font-semibold">
+                              Klik untuk Preview Full
+                            </span>
+                          </div>
+                        </div>
+                      ) : isImage && fileRecord?.dataUrl ? (
                         <img
                           src={fileRecord.dataUrl}
                           alt={item.title}

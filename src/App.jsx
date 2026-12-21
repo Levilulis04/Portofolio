@@ -199,6 +199,7 @@ export default function App() {
       <PortfolioModal
         item={selectedItem}
         fileRecord={selectedItem?.fileId ? filesMap[selectedItem.fileId] : null}
+        filesMap={filesMap}
         onClose={() => setSelectedItem(null)}
       />
 
