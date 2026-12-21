@@ -125,6 +125,36 @@ export default function PortfolioModal({ item, fileRecord, onClose }) {
             </div>
           )}
 
+          {/* Figma Interactive Embed */}
+          {!isImage &&
+            !isPdf &&
+            item.externalUrl?.toLowerCase().includes('figma.com') && (
+              <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-900">
+                <div className="flex items-center justify-between border-b border-slate-800 px-4 py-2 text-xs text-slate-300">
+                  <span className="font-mono text-[11px]">
+                    Figma Live Prototype / Wireframe Preview
+                  </span>
+                  <a
+                    href={item.externalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-semibold text-blue-400 hover:text-blue-300"
+                  >
+                    <span>Buka di Figma</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                </div>
+                <iframe
+                  title={item.title}
+                  className="h-[420px] w-full bg-slate-950"
+                  src={`https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(
+                    item.externalUrl
+                  )}`}
+                  allowFullScreen
+                />
+              </div>
+            )}
+
           {/* External Link Action Banner */}
           {item.externalUrl && (
             <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-blue-200/80 bg-gradient-to-r from-blue-50/80 to-indigo-50/60 p-4">

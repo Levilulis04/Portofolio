@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { PORTFOLIO_CATEGORIES, detectLinkPlatform } from '../data/defaultPortfolio';
+import FigmaWireframePreview from './FigmaWireframePreview';
 
 export default function PublicView({
   profile,
@@ -393,6 +394,8 @@ export default function PublicView({
                             PDF ARTIFACT
                           </span>
                         </div>
+                      ) : item.externalUrl?.toLowerCase().includes('figma.com') ? (
+                        <FigmaWireframePreview />
                       ) : (
                         <div className="flex h-full w-full flex-col justify-between bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950 p-5 text-white bg-is-dots">
                           <div className="flex items-center justify-between">
@@ -445,7 +448,7 @@ export default function PublicView({
                         </p>
                       </div>
 
-                      <div className="mt-5 pt-4 border-t border-slate-100">
+                      <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
                         <div className="flex flex-wrap gap-1.5">
                           {item.tags?.slice(0, 3).map((tag) => (
                             <span
@@ -461,6 +464,18 @@ export default function PublicView({
                             </span>
                           )}
                         </div>
+                        {item.externalUrl && (
+                          <a
+                            href={item.externalUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-blue-700 transition-colors hover:bg-blue-100"
+                          >
+                            <span>Link</span>
+                            <ExternalLink className="h-3 w-3" />
+                          </a>
+                        )}
                       </div>
                     </div>
                   </article>

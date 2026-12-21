@@ -90,31 +90,13 @@ export const DEFAULT_EXPERIENCES = [
 
 export const DEFAULT_PORTFOLIO_ITEMS = [
   {
-    id: 'item-canva-1',
-    title: 'Canva Visual Portfolio & Profile Deck',
-    category: 'UI/UX & Product',
-    sourceType: 'link',
-    externalUrl: 'https://canva.link/d9bmaoqlifipjuj',
-    linkLabel: 'Canva Portfolio',
-    summary:
-      'Portofolio visual dan profil ringkas Levi Lulis Narulista di Canva yang menampilkan highlight karya, kompetensi, dan identitas visual.',
-    problem:
-      'Menyajikan ringkasan profil profesional dan portofolio secara visual agar mudah diakses oleh rekruter maupun kolaborator.',
-    solution:
-      'Menyusun deck portofolio terstruktur di Canva dengan fokus pada kejelasan informasi dan estetika profesional.',
-    impact: 'Mempercepat proses review profil oleh HR dan hiring manager.',
-    tags: ['Canva', 'Portfolio Deck', 'Visual Storytelling'],
-    featured: true,
-    createdAt: '2026-12-01T09:00:00.000Z',
-  },
-  {
     id: 'item-figma-letsfood',
     title: "Let's Food UI Kit — Food Delivery Landing Page",
     category: 'UI/UX & Product',
     sourceType: 'link',
     externalUrl:
       'https://www.figma.com/design/AFEakFxcbnGyO96tCES9Pk/Let-s-Food-UI-Kit---Landing-Page--Community-?node-id=0-1&m=dev&t=QUm28UfV0NbLrPD7-1',
-    linkLabel: 'Figma Design',
+    linkLabel: 'Figma Prototype',
     summary:
       "Desain antarmuka landing page dan UI Kit untuk platform pemesanan makanan 'Let's Food' yang berfokus pada hierarki visual, alur pemesanan intuitif, dan kesiapan handoff developer.",
     problem:
@@ -126,60 +108,6 @@ export const DEFAULT_PORTFOLIO_ITEMS = [
     tags: ['Figma', 'UI Kit', 'Landing Page', 'Design System', 'Dev Mode'],
     featured: true,
     createdAt: '2026-11-28T09:00:00.000Z',
-  },
-  {
-    id: 'item-is-2',
-    title: 'Enterprise Inventory & Procurement System (SRS + BPMN)',
-    category: 'System Analysis',
-    sourceType: 'link',
-    externalUrl: 'https://www.figma.com',
-    linkLabel: 'System Blueprint',
-    summary:
-      'Perancangan sistem informasi pengadaan dan manajemen stok berbasis web dengan pemodelan proses bisnis As-Is & To-Be, UML Use Case, serta skema ERD terintegrasi.',
-    problem:
-      'Proses pengadaan barang masih manual menggunakan spreadsheet terpisah sehingga sering terjadi selisih stok dan keterlambatan approval.',
-    solution:
-      'Merancang alur approval bertingkat dengan BPMN 2.0, mendefinisikan 14 tabel relasional (3NF), dan menyusun dokumen SRS lengkap dengan skenario UAT.',
-    impact: 'Mengurangi waktu siklus approval pengadaan hingga 45% pada simulasi alur sistem.',
-    tags: ['BPMN 2.0', 'UML', 'ERD', 'SRS Document', 'MySQL'],
-    featured: true,
-    createdAt: '2026-11-15T09:00:00.000Z',
-  },
-  {
-    id: 'item-bi-3',
-    title: 'Executive Sales & Operations KPI Dashboard',
-    category: 'Data & BI',
-    sourceType: 'link',
-    externalUrl: 'https://lookerstudio.google.com',
-    linkLabel: 'BI Dashboard',
-    summary:
-      'Dashboard Business Intelligence untuk memantau performa penjualan, retensi pelanggan, dan efisiensi pemenuhan order secara real-time.',
-    problem:
-      'Manajemen kesulitan membaca tren performa mingguan karena data tersebar di beberapa modul transaksi.',
-    solution:
-      'Membangun model data bintang (Star Schema) menggunakan SQL dan memvisualisasikan metrik utama ke dalam dashboard interaktif.',
-    impact: 'Memberikan visibilitas metrik operasional harian dalam satu tampilan eksekutif.',
-    tags: ['SQL', 'Power BI', 'Star Schema', 'KPI Analytics'],
-    featured: false,
-    createdAt: '2026-10-20T09:00:00.000Z',
-  },
-  {
-    id: 'item-web-4',
-    title: 'Campus & Organization Service Portal (React + Tailwind)',
-    category: 'Web & App',
-    sourceType: 'link',
-    externalUrl: 'https://github.com',
-    linkLabel: 'Source & Demo',
-    summary:
-      'Aplikasi portal layanan terpadu untuk pengajuan surat, pelacakan status dokumen, dan manajemen jadwal kegiatan berbasis web responsif.',
-    problem:
-      'Pengajuan administrasi membutuhkan konfirmasi tatap muka dan tidak memiliki pelacakan status yang transparan.',
-    solution:
-      'Mengembangkan antarmuka web modern dengan React.js & Tailwind CSS dengan sistem status tracking real-time dan role-based view.',
-    impact: 'Meningkatkan transparansi proses layanan dan memangkas antrean administrasi.',
-    tags: ['React.js', 'Tailwind CSS', 'REST API', 'Role-Based UI'],
-    featured: false,
-    createdAt: '2026-09-12T09:00:00.000Z',
   },
 ];
 
