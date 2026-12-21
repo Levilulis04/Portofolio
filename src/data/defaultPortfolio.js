@@ -97,24 +97,6 @@ export const DEFAULT_PORTFOLIO_ITEMS = [
     externalUrl:
       'https://www.figma.com/proto/AFEakFxcbnGyO96tCES9Pk/Let-s-Food-UI-Kit---Landing-Page--Community-?node-id=491-2517&t=4fAXK8XJS9dG5Trm-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=431%3A3113&show-proto-sidebar=1',
     linkLabel: 'Figma Prototype',
-    prototypeEmbeds: [
-      {
-        label: 'Screen 1 · Landing Hero',
-        url: 'https://embed.figma.com/proto/AFEakFxcbnGyO96tCES9Pk/Let-s-Food-UI-Kit---Landing-Page--Community-?node-id=431-3113&p=f&scaling=scale-down&content-scaling=responsive&page-id=0%3A1&starting-point-node-id=431%3A3113&show-proto-sidebar=1&embed-host=share',
-      },
-      {
-        label: 'Screen 2 · Menu & Flow',
-        url: 'https://embed.figma.com/proto/AFEakFxcbnGyO96tCES9Pk/Let-s-Food-UI-Kit---Landing-Page--Community-?node-id=396-1194&p=f&scaling=scale-down&content-scaling=responsive&page-id=0%3A1&starting-point-node-id=431%3A3113&show-proto-sidebar=1&embed-host=share',
-      },
-      {
-        label: 'Screen 3 · Prototype View',
-        url: 'https://embed.figma.com/proto/AFEakFxcbnGyO96tCES9Pk/Let-s-Food-UI-Kit---Landing-Page--Community-?node-id=491-2517&p=f&scaling=scale-down&content-scaling=responsive&page-id=0%3A1&starting-point-node-id=431%3A3113&show-proto-sidebar=1&embed-host=share',
-      },
-      {
-        label: 'Screen 4 · Detail & Order',
-        url: 'https://embed.figma.com/proto/AFEakFxcbnGyO96tCES9Pk/Let-s-Food-UI-Kit---Landing-Page--Community-?node-id=422-2563&p=f&scaling=scale-down&content-scaling=responsive&page-id=0%3A1&starting-point-node-id=431%3A3113&show-proto-sidebar=1&embed-host=share',
-      },
-    ],
     thumbnailFileIds: [],
     summary:
       "Desain antarmuka landing page dan UI Kit untuk platform pemesanan makanan 'Let's Food' yang berfokus pada hierarki visual, alur pemesanan intuitif, dan kesiapan handoff developer.",

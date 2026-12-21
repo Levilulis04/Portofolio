@@ -21,7 +21,6 @@ import { useRef, useState } from 'react';
 import {
   PORTFOLIO_CATEGORIES,
   detectLinkPlatform,
-  extractEmbedSrc,
 } from '../data/defaultPortfolio';
 
 const EMPTY_FORM = {
@@ -65,7 +64,6 @@ export default function OwnerStudio({
   const [form, setForm] = useState(EMPTY_FORM);
   const [showCaseStudyFields, setShowCaseStudyFields] = useState(false);
   const [showThumbnailPanel, setShowThumbnailPanel] = useState(true);
-  const [embedDraft, setEmbedDraft] = useState({ label: '', input: '' });
   const [isDragging, setIsDragging] = useState(false);
   const [toast, setToast] = useState('');
   const [newExp, setNewExp] = useState({
@@ -170,37 +168,36 @@ export default function OwnerStudio({
       tags,
       featured: form.featured,
       fileId: form.fileId,
-      prototypeEmbeds: form.prototypeEmbeds || [],
       thumbnailFileIds: form.thumbnailFileIds || [],
       createdAt: form.id ? undefined : new Date().toISOString(),
     };
 
     onSaveItem(payload);
     setForm(EMPTY_FORM);
-    setEmbedDraft({ label: '', input: '' });
     setShowCaseStudyFields(false);
     showToast(form.id ? 'Portfolio berhasil diperbarui!' : 'Portfolio baru ditambahkan!');
   };
 
-  const handleAddEmbedScreen = () => {
-    const src = extractEmbedSrc(embedDraft.input);
-    if (!src || !src.startsWith('http')) {
-      showToast('Masukkan link embed atau kode <iframe> yang valid.');
-      return;
+  const handlePasteScreenshot = async (e) => {
+    const itemsList = e.clipboardData?.items;
+    if (!itemsList) return;
+    const imageFiles = [];
+    for (const clipItem of itemsList) {
+      if (clipItem.type.startsWith('image/')) {
+        const blob = clipItem.getAsFile();
+        if (blob) {
+          const ext = clipItem.type.split('/')[1] || 'png';
+          const file = new File([blob], `screenshot-${Date.now()}.${ext}`, {
+            type: clipItem.type,
+          });
+          imageFiles.push(file);
+        }
+      }
     }
-    const nextIdx = (form.prototypeEmbeds?.length || 0) + 1;
-    setForm((prev) => ({
-      ...prev,
-      prototypeEmbeds: [
-        ...(prev.prototypeEmbeds || []),
-        {
-          label: embedDraft.label.trim() || `Screen ${nextIdx}`,
-          url: src,
-        },
-      ],
-    }));
-    setEmbedDraft({ label: '', input: '' });
-    showToast(`Screen ${nextIdx} ditambahkan ke thumbnail!`);
+    if (imageFiles.length > 0) {
+      e.preventDefault();
+      await handleThumbnailFilesUpload(imageFiles);
+    }
   };
 
   const handleThumbnailFilesUpload = async (fileList) => {
@@ -362,6 +359,7 @@ export default function OwnerStudio({
             <div className="lg:col-span-5 space-y-5">
               <form
                 onSubmit={handleSubmitItem}
+                onPaste={handlePasteScreenshot}
                 className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-4"
               >
                 <div className="flex items-center justify-between">
@@ -519,7 +517,7 @@ export default function OwnerStudio({
                   />
                 </div>
 
-                {/* Thumbnail & Prototype Screens */}
+                {/* Thumbnail Showcase (Ctrl+V Screenshot or Upload) */}
                 <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-3">
                   <button
                     type="button"
@@ -527,10 +525,10 @@ export default function OwnerStudio({
                     className="flex w-full items-center justify-between text-xs font-semibold text-slate-700 cursor-pointer"
                   >
                     <span>
-                      Thumbnail & Prototype Screens (
-                      {(form.thumbnailFileIds?.length || 0) +
-                        (form.prototypeEmbeds?.length || 0)}
-                      )
+                      Thumbnail Showcase (Ctrl+V Screenshot / Gambar){' '}
+                      {form.thumbnailFileIds?.length > 0
+                        ? `(${form.thumbnailFileIds.length})`
+                        : ''}
                     </span>
                     <span className="font-mono text-blue-600">
                       {showThumbnailPanel ? '− Tutup' : '+ Atur'}
@@ -539,34 +537,39 @@ export default function OwnerStudio({
 
                   {showThumbnailPanel && (
                     <div className="space-y-3 pt-1">
-                      {/* Upload Thumbnail Images */}
-                      <div>
-                        <input
-                          ref={thumbInputRef}
-                          type="file"
-                          accept="image/*"
-                          multiple
-                          className="hidden"
-                          onChange={(e) => handleThumbnailFilesUpload(e.target.files)}
-                        />
-                        <button
-                          type="button"
-                          onClick={() => thumbInputRef.current?.click()}
-                          className="flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:border-blue-400 hover:text-blue-700 cursor-pointer"
-                        >
-                          <ImageIcon className="h-3.5 w-3.5 text-blue-600" />
-                          <span>Upload Gambar Thumbnail (bisa pilih banyak)</span>
-                        </button>
+                      <input
+                        ref={thumbInputRef}
+                        type="file"
+                        accept="image/*"
+                        multiple
+                        className="hidden"
+                        onChange={(e) => handleThumbnailFilesUpload(e.target.files)}
+                      />
+
+                      {/* Ctrl+V Paste Box + Upload */}
+                      <div
+                        tabIndex={0}
+                        onPaste={handlePasteScreenshot}
+                        onClick={() => thumbInputRef.current?.click()}
+                        className="flex cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed border-blue-300 bg-white px-3 py-4 text-center transition-colors hover:border-blue-500 hover:bg-blue-50/30 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                      >
+                        <ImageIcon className="h-5 w-5 text-blue-600" />
+                        <p className="mt-1.5 text-xs font-semibold text-slate-800">
+                          Tekan <kbd className="rounded border border-slate-300 bg-slate-100 px-1.5 py-0.5 font-mono text-[10px]">Ctrl + V</kbd> untuk paste Screenshot langsung
+                        </p>
+                        <p className="mt-0.5 text-[11px] text-slate-500">
+                          Atau klik di sini untuk pilih gambar dari folder (bisa banyak)
+                        </p>
                       </div>
 
                       {form.thumbnailFileIds?.length > 0 && (
-                        <div className="grid grid-cols-4 gap-2">
+                        <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
                           {form.thumbnailFileIds.map((fid) => {
                             const rec = filesMap[fid];
                             return (
                               <div
                                 key={fid}
-                                className="relative h-14 overflow-hidden rounded-lg border border-slate-200 bg-white"
+                                className="group relative h-16 overflow-hidden rounded-lg border border-slate-200 bg-white"
                               >
                                 {rec?.dataUrl && (
                                   <img
@@ -577,15 +580,16 @@ export default function OwnerStudio({
                                 )}
                                 <button
                                   type="button"
-                                  onClick={() =>
+                                  onClick={(e) => {
+                                    e.stopPropagation();
                                     setForm((prev) => ({
                                       ...prev,
                                       thumbnailFileIds: prev.thumbnailFileIds.filter(
                                         (id) => id !== fid
                                       ),
-                                    }))
-                                  }
-                                  className="absolute top-0.5 right-0.5 rounded bg-slate-900/80 p-0.5 text-white hover:bg-rose-600 cursor-pointer"
+                                    }));
+                                  }}
+                                  className="absolute top-1 right-1 rounded bg-slate-900/80 p-0.5 text-white hover:bg-rose-600 cursor-pointer"
                                 >
                                   <X className="h-3 w-3" />
                                 </button>
@@ -594,69 +598,6 @@ export default function OwnerStudio({
                           })}
                         </div>
                       )}
-
-                      {/* Paste Figma Embed / iframe */}
-                      <div className="space-y-2 border-t border-slate-200/80 pt-2.5">
-                        <p className="text-[11px] font-medium text-slate-600">
-                          Atau paste Link Embed / kode <code>&lt;iframe&gt;</code> Figma:
-                        </p>
-                        <div className="flex gap-2">
-                          <input
-                            type="text"
-                            value={embedDraft.label}
-                            onChange={(e) =>
-                              setEmbedDraft((prev) => ({ ...prev, label: e.target.value }))
-                            }
-                            placeholder="Label (mis. Screen 1)"
-                            className="w-1/3 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs"
-                          />
-                          <input
-                            type="text"
-                            value={embedDraft.input}
-                            onChange={(e) =>
-                              setEmbedDraft((prev) => ({ ...prev, input: e.target.value }))
-                            }
-                            placeholder="Paste <iframe ...> atau URL embed.figma.com"
-                            className="flex-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs"
-                          />
-                          <button
-                            type="button"
-                            onClick={handleAddEmbedScreen}
-                            className="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800 cursor-pointer"
-                          >
-                            +
-                          </button>
-                        </div>
-
-                        {form.prototypeEmbeds?.length > 0 && (
-                          <div className="space-y-1.5">
-                            {form.prototypeEmbeds.map((emb, idx) => (
-                              <div
-                                key={idx}
-                                className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px]"
-                              >
-                                <span className="truncate font-medium text-slate-700">
-                                  {emb.label}
-                                </span>
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    setForm((prev) => ({
-                                      ...prev,
-                                      prototypeEmbeds: prev.prototypeEmbeds.filter(
-                                        (_, i) => i !== idx
-                                      ),
-                                    }))
-                                  }
-                                  className="text-slate-400 hover:text-rose-600 cursor-pointer"
-                                >
-                                  <X className="h-3.5 w-3.5" />
-                                </button>
-                              </div>
-                            ))}
-                          </div>
-                        )}
-                      </div>
                     </div>
                   )}
                 </div>
