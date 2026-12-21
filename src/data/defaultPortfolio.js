@@ -95,7 +95,7 @@ export const DEFAULT_PORTFOLIO_ITEMS = [
     category: 'UI/UX & Product',
     sourceType: 'link',
     externalUrl:
-      'https://www.figma.com/design/AFEakFxcbnGyO96tCES9Pk/Let-s-Food-UI-Kit---Landing-Page--Community-?node-id=0-1&m=dev&t=QUm28UfV0NbLrPD7-1',
+      'https://www.figma.com/proto/AFEakFxcbnGyO96tCES9Pk/Let-s-Food-UI-Kit---Landing-Page--Community-?node-id=491-2517&t=4fAXK8XJS9dG5Trm-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=431%3A3113&show-proto-sidebar=1',
     linkLabel: 'Figma Prototype',
     summary:
       "Desain antarmuka landing page dan UI Kit untuk platform pemesanan makanan 'Let's Food' yang berfokus pada hierarki visual, alur pemesanan intuitif, dan kesiapan handoff developer.",
