@@ -870,6 +870,15 @@ export default function OwnerStudio({
                     className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
                   />
                 </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700">Instagram URL</label>
+                  <input
+                    type="url"
+                    value={profile.instagram || ''}
+                    onChange={(e) => onUpdateProfile({ ...profile, instagram: e.target.value })}
+                    className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                  />
+                </div>
               </div>
             </div>
 

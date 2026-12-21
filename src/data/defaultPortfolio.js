@@ -19,9 +19,10 @@ export const DEFAULT_PROFILE = {
   education: 'S1 Sistem Informasi (Information Systems)',
   about:
     'Saya adalah lulusan/mahasiswa Sistem Informasi yang berfokus pada perancangan sistem informasi terintegrasi, pemodelan proses bisnis (BPMN & UML), analisis kebutuhan sistem (SRS/BRD), serta perancangan antarmuka produk digital berbasis data. Terbiasa menerjemahkan masalah operasional menjadi alur sistem yang jelas dan siap dikembangkan oleh tim engineering.',
-  email: 'levi.narulista@email.com',
-  linkedin: 'https://www.linkedin.com',
-  github: 'https://github.com',
+  email: 'levinarulista@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/levi-lulis-narulista/',
+  github: 'https://github.com/Levilulis04',
+  instagram: 'https://www.instagram.com/lev.lulisn?gwpx=d3RwamM2cGJqcmZr&utm_source=qr',
   canvaUrl: 'https://canva.link/d9bmaoqlifipjuj',
   cvFileId: null,
   cvFileName: '',
