@@ -477,22 +477,28 @@ export default function PublicView({
                     className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition-all hover:-translate-y-1 hover:border-blue-300 hover:shadow-xl hover:shadow-slate-200/60"
                   >
                     {/* Card Preview Header */}
-                    <div className="relative h-52 w-full overflow-hidden border-b border-slate-100 bg-slate-100">
+                    <div className="relative h-56 w-full overflow-hidden border-b border-slate-100 bg-slate-100/80">
                       {thumbRecords.length > 0 ? (
                         <div
-                          className={`grid h-full w-full gap-0.5 bg-slate-200 ${
+                          className={`grid h-full w-full gap-1.5 bg-slate-100 p-2 ${
                             thumbRecords.length === 1
                               ? 'grid-cols-1'
-                              : 'grid-cols-2 grid-rows-2'
+                              : thumbRecords.length === 2
+                                ? 'grid-cols-2'
+                                : 'grid-cols-2 grid-rows-2'
                           }`}
                         >
                           {thumbRecords.slice(0, 4).map((rec, idx) => (
-                            <img
+                            <div
                               key={rec.id || idx}
-                              src={rec.dataUrl}
-                              alt={`${item.title} preview ${idx + 1}`}
-                              className="h-full w-full object-cover"
-                            />
+                              className="flex h-full w-full items-center justify-center overflow-hidden rounded-lg border border-slate-200/80 bg-white"
+                            >
+                              <img
+                                src={rec.dataUrl}
+                                alt={`${item.title} preview ${idx + 1}`}
+                                className="max-h-full max-w-full object-contain"
+                              />
+                            </div>
                           ))}
                         </div>
                       ) : embeds.length > 0 ? (

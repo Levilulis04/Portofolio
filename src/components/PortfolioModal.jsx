@@ -143,12 +143,12 @@ export default function PortfolioModal({ item, fileRecord, filesMap = {}, onClos
                   return (
                     <div
                       key={fid}
-                      className="overflow-hidden rounded-xl border border-slate-200 bg-slate-100"
+                      className="flex items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-50 p-2"
                     >
                       <img
                         src={rec.dataUrl}
                         alt={`${item.title} thumbnail ${idx + 1}`}
-                        className="h-56 w-full object-cover"
+                        className="max-h-72 w-full object-contain"
                       />
                     </div>
                   );
